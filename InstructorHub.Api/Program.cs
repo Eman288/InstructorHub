@@ -1,4 +1,8 @@
 
+using InstructorHub.Infrastructure.Persistence;
+using InstructorHub.Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
+
 namespace Instructor_Hub
 {
     public class Program
@@ -13,6 +17,17 @@ namespace Instructor_Hub
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+
+            // connect the DbContext with the api
+            builder.Services.AddDbContext<ApplicationDbContext>(
+                options =>
+                options.UseSqlServer(
+                    builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            // connect the reposiories with the interfaces
+            builder.Services.AddScoped<ICoursesRepository, CoursesRepository>();
+
+
 
             var app = builder.Build();
 

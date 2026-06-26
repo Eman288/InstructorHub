@@ -25,4 +25,11 @@
     <ProjectReference Include="..\InstructorHub.Domain\InstructorHub.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\Courses\Queries\" />
+    <Folder Include="Features\Courses\Handlers\" />
+    <Folder Include="Features\Courses\Commands\" />
+    <Folder Include="Features\Courses\" />
+  </ItemGroup>
+
 </Project>

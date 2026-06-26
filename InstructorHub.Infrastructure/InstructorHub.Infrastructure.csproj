@@ -22,7 +22,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\InstructorHub.Application\InstructorHub.Application.csproj" />
     <ProjectReference Include="..\InstructorHub.Domain\InstructorHub.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+    <Folder Include="DependencyInjection\" />
   </ItemGroup>
 
 </Project>

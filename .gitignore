@@ -1,0 +1,19 @@
+#visual studio
+.vs/
+
+#Build folders
+bin/
+obj/
+
+#user files
+*.user
+*.suo
+
+#Rider
+.idea/
+
+#VS code
+.vscode/
+
+#Logs
+*.log
