@@ -13,10 +13,13 @@ namespace InstructorHub.Infrastructure.Repositories
         #region The CRUD Operations
         // Create Operations
             // 
-            Task CreateCourseAsync(Course courseData, int instructorId);
+            Task AddAsync(Course courseData);
         // Delete Operations
-            Task<bool> DeleteCourse();
+            Task DeleteAsync();
+        // Update Operations
+            Task UpdateAsync();
         // Read Operations
+            Task<Course?> GetCourseByTitleAsync(string courseTitle, Guid userId);
             Task<List<Course>> GetAllCourses();
             Task<List<Course>> GetCoursesByInstuctor();
         // Update Courses
@@ -25,6 +28,8 @@ namespace InstructorHub.Infrastructure.Repositories
             Task<Course> UpdateCourseByCourseId(int courseId, int instructorId);
         //more later
         #endregion
+        // SaveChanges
+            Task SaveChangesAsync();
 
     }
 }

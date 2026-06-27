@@ -1,4 +1,7 @@
 
+using InstructorHub.Application.Interfaces;
+using InstructorHub.Application.Services;
+using InstructorHub.Application.Services.ServicesInterfaces;
 using InstructorHub.Infrastructure.Persistence;
 using InstructorHub.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -24,9 +27,20 @@ namespace Instructor_Hub
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            // connect the reposiories with the interfaces
-            builder.Services.AddScoped<ICoursesRepository, CoursesRepository>();
+             #region // Connect the reposiories with the interfaces
 
+
+                builder.Services.AddScoped<ICoursesRepository, CoursesRepository>();
+                builder.Services.AddScoped<IUsersRepository, UserssRepository>();
+                builder.Services.AddScoped<ICoursesInstructorsRepository, CoursesInstructorsRepository>();
+            #endregion
+
+            #region // Connect the Services with the interfaces
+
+
+            builder.Services.AddScoped<ICourseService, CourseService>();
+            builder.Services.AddScoped<ICoursesInstructorsService, CourseInstructorService>();
+            #endregion
 
 
             var app = builder.Build();

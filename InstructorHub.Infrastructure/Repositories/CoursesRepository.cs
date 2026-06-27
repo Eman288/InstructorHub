@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using InstructorHub.Application.DTOs;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.EntityFrameworkCore;
 
 namespace InstructorHub.Infrastructure.Repositories
 {
@@ -20,18 +21,27 @@ namespace InstructorHub.Infrastructure.Repositories
         }
 
         #region The CRUD Operations
-            public async Task CreateCourseAsync(Course courseData, int instructorId)
+            public async Task AddAsync(Course courseData)
             {
                 await _db.Courses.AddAsync(courseData);
-                await _db.SaveChangesAsync();
             }
 
-            Task<bool> ICoursesRepository.DeleteCourse()
+            public async Task DeleteAsync()
             {
                 throw new NotImplementedException();
             }
 
-            Task<List<Course>> ICoursesRepository.GetAllCourses()
+            public async Task UpdateAsync()
+            {
+                throw new NotImplementedException();
+            }
+
+            public async Task<Course?> GetCourseByTitleAsync(string courseTitle, Guid userId)
+            {
+                return await _db.Courses.FirstOrDefaultAsync(c => c.Title == courseTitle && c.InstructorId == userId);
+            }
+
+        Task<List<Course>> ICoursesRepository.GetAllCourses()
             {
                 throw new NotImplementedException();
             }
@@ -46,5 +56,10 @@ namespace InstructorHub.Infrastructure.Repositories
                 throw new NotImplementedException();
             }
         #endregion
+        // Save Changes
+            public async Task SaveChangesAsync()
+            {
+                await _db.SaveChangesAsync();
+            }
     }
 }

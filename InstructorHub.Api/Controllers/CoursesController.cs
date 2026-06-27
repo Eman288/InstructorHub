@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using InstructorHub.Application.DTOs;
+using InstructorHub.Application.Services;
+using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -8,6 +10,33 @@ namespace Instructor_Hub.Controllers
     [ApiController]
     public class CoursesController : ControllerBase
     {
+        private readonly ICourseService _courseService;
+
+        public CoursesController(ICourseService courseService)
+        {
+            _courseService = courseService;
+        }
+
+        #region CRUD Operations
+        [HttpPost]
+        public async Task<IActionResult> CreateCourse(CreateCourseDto courseDto)
+        {
+            try
+            {
+                var response = await _courseService.CreateCourseAsync(courseDto);
+                if (!response.ReturnData.IsSuccess)
+                {
+                    return BadRequest(courseDto);
+                }
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        #endregion
+
         // GET: api/<CoursesController>
         [HttpGet]
         public IEnumerable<string> Get()
