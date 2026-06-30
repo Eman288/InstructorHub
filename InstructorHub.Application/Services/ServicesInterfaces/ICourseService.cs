@@ -10,5 +10,9 @@ namespace InstructorHub.Application.Services
     public interface ICourseService
     {
         Task<ResponseCourseDto> CreateCourseAsync(CreateCourseDto CourseData);
+
+        Task<ResponseData> DeleteCourseAsync(Guid courseId);
+
+        Task<ResponseAllCoursesDto> GetAllCoursesAsync();
     }
 }

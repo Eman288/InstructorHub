@@ -52,7 +52,7 @@ namespace InstructorHub.Application.Services
              * if the user exist:
              * check if there is a course with the same name and IS created by the same user
              */
-            var oldCourse = _courseRepository.GetCourseByTitleAsync(courseDto.CourseTitle, userId);
+            var oldCourse = await _courseRepository.GetCourseByTitleAsync(courseDto.CourseTitle, userId);
             if (oldCourse != null)
             {
                 return new ResponseCourseDto
@@ -69,7 +69,6 @@ namespace InstructorHub.Application.Services
                 };
                 
             }
-
             
             // create the course
             var newCourse = new Course
@@ -143,5 +142,60 @@ namespace InstructorHub.Application.Services
             };
 
         }
+
+        public async Task<ResponseData> DeleteCourseAsync(Guid courseId)
+        {
+            // get the course by the course id
+            var course = await _courseRepository.GetCourseByIdAsync(courseId);
+            if (course == null)
+            {
+                return new ResponseData
+                {
+                    Message = "CourseService => DeleteCourseAsync: there is no course with this id",
+                    IsSuccess = false
+                };
+            }
+
+            // check if the current logged in user is the user that created the course
+            Guid userId = Guid.Parse("8b7d6c62-78c9-40cb-ae9d-f07b2fb5a80d"); // just a default user
+
+            if (course.InstructorId !=  userId)
+            {
+                return new ResponseData()
+                {
+                    Message = "CourseService => DeleteCourseAsync: You can't delete this course as you don't heve permissions",
+                    IsSuccess = false
+                };
+            }
+
+            // delete the course
+            _courseRepository.Delete(course);
+
+            return new ResponseData()
+            {
+                Message = "CourseService => DeleteCourseAsync: the course was deleted successfully",
+                IsSuccess = true
+            };
+        }
+
+        public async Task<ResponseAllCoursesDto> GetAllCoursesAsync()
+        {
+            // check if the user has permissions to call it  // not_done
+
+            // get all the courses
+            var courses = await _courseRepository.GetAllCoursesAsync();
+
+            return new ResponseAllCoursesDto
+            {
+                Courses = courses,
+                ResponseData = new ResponseData
+                {
+                    Message = "CourseService => GetAllCoursesAsync: the fetch was complete",
+                    IsSuccess = true
+                }
+            };
+
+        }
+
     }
 }

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ldPr1su1mjM=",
+  "dgSpecHash": "35nrGWYuoN4=",
   "success": true,
-  "projectFilePath": "C:\\Users\\ALTHOURAYA\\OneDrive\\Desktop\\Instructor Hub\\InstructorHub.Domain\\InstructorHub.Domain.csproj",
+  "projectFilePath": "C:\\Instructor Hub\\InstructorHub.Domain\\InstructorHub.Domain.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ALTHOURAYA\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\ALTHOURAYA\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

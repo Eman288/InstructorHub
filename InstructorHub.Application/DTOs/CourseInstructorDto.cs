@@ -10,24 +10,24 @@ namespace InstructorHub.Application.DTOs
 {
    public class CreateCourseInstructorDto
     {
-        public Guid CourseId;
-        public Guid UserId;
-        public required Course Course;
-        public required User Instructor;
-        public UserEnums.UserRoles UserRole;
+        public Guid CourseId { get; set; }
+        public Guid UserId { get; set; }
+        public required Course Course { get; set; }
+        public required User Instructor { get; set; }
+        public UserEnums.UserRoles UserRole { get; set; }
     }
 
     public class DataCourseInstructorDto
     {
-        public Guid CourseId;
-        public Guid UserId;
-        public int UserRole;
+        public Guid CourseId { get; set; }
+        public Guid UserId { get; set; }
+        public int UserRole { get; set; }
     }
 
     public class ReponseCourseInstructorData
     {
-        public CourseInstructor? CourseInstructor;
-        public required ResponseData ResponseData;
+        public CourseInstructor? CourseInstructor { get; set; }
+        public required ResponseData ResponseData { get; set; }
     }
 
     

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ALTHOURAYA\\OneDrive\\Desktop\\Instructor Hub\\InstructorHub.Domain\\InstructorHub.Domain.csproj": {}
+    "C:\\Instructor Hub\\InstructorHub.Domain\\InstructorHub.Domain.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ALTHOURAYA\\OneDrive\\Desktop\\Instructor Hub\\InstructorHub.Domain\\InstructorHub.Domain.csproj": {
+    "C:\\Instructor Hub\\InstructorHub.Domain\\InstructorHub.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ALTHOURAYA\\OneDrive\\Desktop\\Instructor Hub\\InstructorHub.Domain\\InstructorHub.Domain.csproj",
+        "projectUniqueName": "C:\\Instructor Hub\\InstructorHub.Domain\\InstructorHub.Domain.csproj",
         "projectName": "InstructorHub.Domain",
-        "projectPath": "C:\\Users\\ALTHOURAYA\\OneDrive\\Desktop\\Instructor Hub\\InstructorHub.Domain\\InstructorHub.Domain.csproj",
+        "projectPath": "C:\\Instructor Hub\\InstructorHub.Domain\\InstructorHub.Domain.csproj",
         "packagesPath": "C:\\Users\\ALTHOURAYA\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ALTHOURAYA\\OneDrive\\Desktop\\Instructor Hub\\InstructorHub.Domain\\obj\\",
+        "outputPath": "C:\\Instructor Hub\\InstructorHub.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -26,9 +26,9 @@ namespace InstructorHub.Infrastructure.Repositories
                 await _db.Courses.AddAsync(courseData);
             }
 
-            public async Task DeleteAsync()
-            {
-                throw new NotImplementedException();
+            public void Delete(Course course)
+            {   
+                _db.Courses.Remove(course);
             }
 
             public async Task UpdateAsync()
@@ -36,17 +36,26 @@ namespace InstructorHub.Infrastructure.Repositories
                 throw new NotImplementedException();
             }
 
+            public async Task<Course?> GetCourseByIdAsync(Guid courseId)
+            {
+                var course = await _db.Courses.Where(c => c.CourseId == courseId).FirstOrDefaultAsync();
+                return course == null ? null : course;            
+            }
+
             public async Task<Course?> GetCourseByTitleAsync(string courseTitle, Guid userId)
             {
-                return await _db.Courses.FirstOrDefaultAsync(c => c.Title == courseTitle && c.InstructorId == userId);
+                var course = await _db.Courses.Where(c => c.Title == courseTitle && c.InstructorId == userId).FirstOrDefaultAsync();
+                return course == null ? null : course;
             }
 
-        Task<List<Course>> ICoursesRepository.GetAllCourses()
+            public async Task<List<Course>?> GetAllCoursesAsync()
             {
-                throw new NotImplementedException();
+                var courses = await _db.Courses.ToListAsync();
+                return courses;
             }
 
-            Task<List<Course>> ICoursesRepository.GetCoursesByInstuctor()
+
+        Task<List<Course>> ICoursesRepository.GetCoursesByInstuctor()
             {
                 throw new NotImplementedException();
             }

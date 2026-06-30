@@ -15,12 +15,13 @@ namespace InstructorHub.Infrastructure.Repositories
             // 
             Task AddAsync(Course courseData);
         // Delete Operations
-            Task DeleteAsync();
+            void Delete(Course course);
         // Update Operations
             Task UpdateAsync();
         // Read Operations
+            Task<Course?> GetCourseByIdAsync(Guid courseId);
             Task<Course?> GetCourseByTitleAsync(string courseTitle, Guid userId);
-            Task<List<Course>> GetAllCourses();
+            Task<List<Course>?> GetAllCoursesAsync();
             Task<List<Course>> GetCoursesByInstuctor();
         // Update Courses
             // courseId => the course i will update

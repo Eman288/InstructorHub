@@ -12,7 +12,7 @@ namespace InstructorHub.Application.DTOs
 
     public class ResponseData
     {
-        public bool IsSuccess = false;
-        public string Message = "";
+        public bool IsSuccess { get; set; } = false;
+        public string Message { get; set; } = "";
     }
 }

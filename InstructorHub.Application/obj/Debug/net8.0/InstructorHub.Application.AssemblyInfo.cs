@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InstructorHub.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+208bbae8378155abd1695bb3ac2ee4f23365e01f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a92b9878c27f10d792e2c808548db7694afa04bd")]
 [assembly: System.Reflection.AssemblyProductAttribute("InstructorHub.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InstructorHub.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
